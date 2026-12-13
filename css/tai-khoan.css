@@ -1,0 +1,39 @@
+.account-page { padding-top: 40px; padding-bottom: 72px; }
+.account-box { display: grid; grid-template-columns: 1fr 1fr; max-width: 920px; margin: 0 auto; overflow: hidden; border-radius: var(--radius-lg); box-shadow: var(--shadow-card); }
+.account-banner { display: flex; flex-direction: column; justify-content: center; gap: 16px; padding: 44px; color: #fff; background: linear-gradient(140deg, #6d28d9, #db2777 60%, #0891b2); }
+.account-banner > i { font-size: 2.4rem; }
+.account-banner h2 { font-size: 1.9rem; line-height: 1.25; }
+.account-banner ul { list-style: none; padding: 0; display: grid; gap: 10px; }
+.account-main { padding: 40px; }
+.account-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 24px; padding: 5px; border-radius: var(--radius-pill); border: 1px solid var(--border-glass); }
+.account-tabs button { padding: 10px; border: 0; border-radius: var(--radius-pill); background: transparent; color: inherit; font: inherit; font-weight: 700; cursor: pointer; }
+.account-tabs button.active { background: var(--gradient-btn); color: #fff; }
+.account-box form { display: grid; gap: 10px; }
+.truong { display: grid; gap: 6px; }
+.truong label { font-weight: 600; font-size: 0.9rem; }
+.o-nhap { display: flex; align-items: center; gap: 10px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--border-glass); background: var(--bg-elevated); transition: var(--transition); }
+.o-nhap:focus-within { border-color: var(--neon-purple); box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.25); }
+.o-nhap input { flex: 1; min-width: 0; padding: 12px 0; border: 0; outline: 0; background: transparent; color: inherit; font: inherit; }
+.nut-mat { border: 0; background: transparent; color: var(--text-muted); cursor: pointer; }
+.truong.sai .o-nhap { border-color: #ef4444; }
+.loi { color: #ef4444; min-height: 1em; }
+.do-manh { display: flex; align-items: center; gap: 10px; }
+.do-manh div { flex: 1; height: 6px; border-radius: 6px; background: var(--border-glass); overflow: hidden; }
+.do-manh span { display: block; width: 0; height: 100%; transition: width 0.25s; }
+#tkThongBao { color: #22c55e; font-weight: 700; text-align: center; min-height: 1.2em; }
+#tkNut { justify-content: center; }
+#khuHoSo { display: grid; gap: 16px; justify-items: center; text-align: center; }
+.avatar { display: grid; place-items: center; width: 88px; height: 88px; border-radius: 50%; background: var(--gradient-btn); color: #fff; font-size: 2.2rem; font-weight: 800; }
+.account-box .hidden { display: none; }
+@media (max-width: 760px) {
+  .account-box { grid-template-columns: 1fr; }
+  .account-banner { padding: 28px; }
+  .account-banner ul { display: none; }
+  .account-main { padding: 24px; }
+}
+.so-dang-ss { padding: 10px 18px; border-radius: var(--radius-pill); border: 1px solid var(--border-glass); }
+#formDoiMK { width: 100%; }
+#formDoiMK input { padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border-glass); background: var(--bg-elevated); color: inherit; font: inherit; }
+.profile-box { max-width: 480px; margin: 0 auto; padding: 40px 28px; border-radius: var(--radius-lg); box-shadow: var(--shadow-card); }
+.profile-box .hidden { display: none; }
+.profile-box form { display: grid; gap: 10px; }

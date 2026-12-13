@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="vi" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Liên Hệ &amp; Tư Vấn — VIBE.TECH</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+
+    <link rel="stylesheet" href="../css/chung.css" />
+    <link rel="stylesheet" href="../css/lien-he.css" />
+  </head>
+  <body>
+    <div class="neon-orb orb-1"></div>
+    <div class="neon-orb orb-2"></div>
+
+    <header class="header glass">
+      <div class="container header-inner">
+        <a href="../index.html" class="logo">
+          <span class="logo-icon"><i class="fa-solid fa-bolt"></i></span>
+          <span>VIBE<span class="gradient-text">.TECH</span></span>
+        </a>
+
+        <nav class="nav-links">
+          <a href="../index.html">Trang chủ</a>
+          <a href="san-pham.html">Danh mục</a>
+          <a href="bo-suu-tap.html">Bộ sưu tập</a>
+          <a href="so-sanh.html">So sánh</a>
+          <a href="gioi-thieu.html">Giới thiệu</a>
+          <a href="lien-he.html" class="active">Liên hệ</a>
+        </nav>
+
+        <div class="header-actions">
+          <button
+            id="themeToggle"
+            class="icon-btn"
+            title="Chuyển chế độ Sáng / Tối"
+          >
+            <i class="fa-solid fa-sun"></i>
+          </button>
+          <a href="so-sanh.html" class="icon-btn" title="Danh sách so sánh">
+            <i class="fa-solid fa-scale-balanced"></i>
+            <span class="badge-count" id="compareCount">0</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="container contact-page">
+      <div class="contact-grid">
+        <section class="contact-info glass">
+          <span class="pill-tag"
+            ><i class="fa-regular fa-comment-dots"></i> HỖ TRỢ THÔNG TIN</span
+          >
+          <h1>Liên Hệ <span class="gradient-text">VIBE.TECH</span></h1>
+          <p>
+            Cần giải đáp thông số sản phẩm, gợi ý setup hoặc góp ý nội dung giới
+            thiệu? Gửi lời nhắn cho chúng tôi nhé.
+          </p>
+          <div class="info-items">
+            <div>
+              <i class="fa-solid fa-location-dot"></i
+              ><span>Không gian trải nghiệm gear: Hà Đông, Hà Nội</span>
+            </div>
+            <div>
+              <i class="fa-regular fa-clock"></i
+              ><span>Giờ cập nhật &amp; hỗ trợ: 08:30 – 21:30 hằng ngày</span>
+            </div>
+            <div>
+              <i class="fa-regular fa-envelope"></i
+              ><span>Email: hello@vibetech.vn</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="contact-form-card glass">
+          <h2>Gửi câu hỏi tư vấn</h2>
+          <form id="contactForm">
+            <div class="form-group">
+              <label for="senderName">Họ và tên</label>
+              <input
+                type="text"
+                id="senderName"
+                placeholder="Nhập tên của bạn"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label for="senderEmail">Email liên hệ</label>
+              <input
+                type="email"
+                id="senderEmail"
+                placeholder="ban@example.com"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label for="topicProduct">Sản phẩm / chủ đề quan tâm</label>
+              <input
+                type="text"
+                id="topicProduct"
+                placeholder="VD: Bàn phím cơ, Setup đèn RGB..."
+              />
+            </div>
+            <div class="form-group">
+              <label for="senderMessage">Nội dung cần hỗ trợ</label>
+              <textarea
+                id="senderMessage"
+                rows="4"
+                placeholder="Bạn muốn tìm hiểu thêm về tính năng nào?"
+                required
+              ></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">
+              <span>Gửi lời nhắn</span>
+              <i class="fa-solid fa-paper-plane"></i>
+            </button>
+          </form>
+          <div class="submit-feedback hidden" id="contactFeedback"></div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="footer glass">
+      <div class="container footer-inner">
+        <div class="logo">
+          <span class="logo-icon"><i class="fa-solid fa-bolt"></i></span>
+          <span>VIBE<span class="gradient-text">.TECH</span></span>
+        </div>
+        <div class="footer-meta">
+          <span>© 2026 VIBE.TECH</span>
+        </div>
+      </div>
+    </footer>
+
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="../js/du-lieu-san-pham.js"></script>
+    <script src="../js/chung.js"></script>
+    <script src="../js/lien-he.js"></script>
+  </body>
+</html>

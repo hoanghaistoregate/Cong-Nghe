@@ -1,0 +1,235 @@
+/* ===== Khung trang ===== */
+.ho-so {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  padding-top: 32px;
+  padding-bottom: 72px;
+}
+.ho-so.hidden {
+  display: none;
+}
+
+/* ===== Đầu hồ sơ: ảnh bìa + avatar ===== */
+.ho-so-dau {
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+}
+.bia {
+  position: relative;
+  height: clamp(160px, 26vw, 260px);
+  background: linear-gradient(120deg, #6d28d9, #db2777 55%, #0891b2);
+}
+.bia img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* lớp phủ để ảnh bìa hoà vào thẻ */
+.bia::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(10, 6, 24, 0.6), transparent 60%);
+}
+.thong-tin {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 20px;
+  padding: 0 28px 24px;
+}
+.thong-tin > div:nth-child(2) {
+  flex: 1;
+  min-width: 180px;
+}
+.thong-tin h1 {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.thong-tin p {
+  color: var(--text-muted);
+  overflow-wrap: anywhere;
+}
+.avatar {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 120px;
+  height: 120px;
+  margin-top: -60px;
+  border-radius: 32px;
+  border: 5px solid var(--bg-elevated);
+  background: var(--gradient-btn);
+  box-shadow: 0 10px 30px rgba(139, 92, 246, 0.45);
+  color: #fff;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 3rem;
+  font-weight: 700;
+}
+
+/* ===== Thống kê: biểu tượng bên trái, số bên phải ===== */
+.thong-ke {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.thong-ke > div {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-content: center;
+  align-items: center;
+  column-gap: 16px;
+  padding: 20px;
+  border-radius: var(--radius-md);
+}
+.thong-ke i {
+  grid-row: span 2;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  background: rgba(6, 182, 212, 0.14);
+  color: var(--neon-cyan);
+  font-size: 1.3rem;
+}
+.thong-ke strong {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 1.5rem;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.thong-ke span {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+/* ===== Thẻ chung ===== */
+.the {
+  display: grid;
+  align-content: start;
+  gap: 16px;
+  padding: 28px;
+  border-radius: var(--radius-md);
+}
+.the h2 {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 1.2rem;
+}
+
+/* ===== Sản phẩm đang so sánh ===== */
+.ds-ss {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 16px;
+}
+.ds-ss > a {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  padding: 10px 10px 14px;
+  border-radius: 16px;
+  border: 1px solid var(--border-glass);
+  transition: var(--transition);
+}
+.ds-ss > a:hover {
+  transform: translateY(-3px);
+  border-color: var(--neon-purple);
+  box-shadow: 0 10px 24px rgba(139, 92, 246, 0.25);
+}
+.ds-ss > a > div {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 10px;
+}
+.ds-ss img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ===== Biểu mẫu ===== */
+.hai-cot {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 24px;
+}
+.the label {
+  display: grid;
+  gap: 6px;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+.the input {
+  width: 100%;
+  min-width: 0;
+  padding: 13px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border-glass);
+  background: var(--bg-elevated);
+  color: inherit;
+  font: inherit;
+  font-weight: 500;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+.the input:focus {
+  outline: none;
+  border-color: var(--neon-purple);
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.3);
+}
+.the .btn {
+  justify-self: start;
+  margin-top: 4px;
+}
+.the [role="status"] {
+  font-size: 0.88rem;
+  color: var(--neon-cyan);
+}
+.the [role="status"]:empty {
+  display: none;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 760px) {
+  .thong-ke,
+  .hai-cot {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .thong-tin {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 0 18px 22px;
+  }
+  .thong-tin > div:nth-child(2) {
+    flex: none;
+    min-width: 0;
+    width: 100%;
+  }
+  .the {
+    padding: 20px;
+  }
+  .the .btn {
+    justify-self: stretch;
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-ss > a,
+  .the input {
+    transition: none;
+  }
+  .ds-ss > a:hover {
+    transform: none;
+  }
+}

@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="vi" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Trang Cá Nhân — VIBE.TECH</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+
+    <link rel="stylesheet" href="../css/chung.css" />
+    <link rel="stylesheet" href="../css/trang-ca-nhan.css" />
+  </head>
+  <body>
+    <div class="neon-orb orb-1"></div>
+    <div class="neon-orb orb-2"></div>
+
+    <header class="header glass">
+      <div class="container header-inner">
+        <a href="../index.html" class="logo">
+          <span class="logo-icon"><i class="fa-solid fa-bolt"></i></span>
+          <span>VIBE<span class="gradient-text">.TECH</span></span>
+        </a>
+
+        <nav class="nav-links">
+          <a href="../index.html">Trang chủ</a>
+          <a href="san-pham.html">Danh mục</a>
+          <a href="bo-suu-tap.html">Bộ sưu tập</a>
+          <a href="so-sanh.html">So sánh</a>
+          <a href="gioi-thieu.html">Giới thiệu</a>
+          <a href="lien-he.html">Liên hệ</a>
+        </nav>
+
+        <div class="header-actions">
+          <button
+            id="themeToggle"
+            class="icon-btn"
+            title="Chuyển chế độ Sáng / Tối"
+          >
+            <i class="fa-solid fa-sun"></i>
+          </button>
+          <a href="so-sanh.html" class="icon-btn" title="Danh sách so sánh">
+            <i class="fa-solid fa-scale-balanced"></i>
+            <span class="badge-count" id="compareCount">0</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="container ho-so hidden" id="hoSo">
+      <section class="ho-so-dau glass">
+        <div class="bia">
+          <img src="/images/a1.jpg" />
+        </div>
+        <div class="thong-tin">
+          <div class="avatar" id="hsAvatar"></div>
+          <div>
+            <h1 id="hsTen"></h1>
+            <p id="hsEmail"></p>
+          </div>
+          <button type="button" class="btn btn-ghost" id="nutDangXuat">
+            <i class="fa-solid fa-right-from-bracket"></i> Đăng xuất
+          </button>
+        </div>
+      </section>
+
+      <section class="thong-ke">
+        <div class="glass">
+          <i class="fa-solid fa-scale-balanced"></i
+          ><strong id="hsSoSanh">0</strong><span>Đang so sánh</span>
+        </div>
+        <div class="glass">
+          <i class="fa-solid fa-box-open"></i><strong id="hsTongSP">0</strong
+          ><span>Sản phẩm để khám phá</span>
+        </div>
+        <div class="glass">
+          <i class="fa-solid fa-tags"></i><strong id="hsTongGia">0đ</strong
+          ><span>Tổng giá đang so sánh</span>
+        </div>
+      </section>
+
+      <section class="the glass">
+        <h2>Sản phẩm đang so sánh</h2>
+        <div class="ds-ss" id="dsSoSanh"></div>
+      </section>
+
+      <div class="hai-cot">
+        <form class="the glass" id="formTen">
+          <h2>Thông tin cá nhân</h2>
+          <label>Họ tên<input id="tenMoi" maxlength="40" required /></label>
+          <button type="submit" class="btn btn-primary">Lưu thay đổi</button>
+          <p id="tenThongBao" role="status"></p>
+        </form>
+        <form class="the glass" id="formDoiMK">
+          <h2>Đổi mật khẩu</h2>
+          <label
+            >Mật khẩu hiện tại<input
+              type="password"
+              id="mkCu"
+              autocomplete="current-password"
+              required
+          /></label>
+          <label
+            >Mật khẩu mới<input
+              type="password"
+              id="mkMoi"
+              autocomplete="new-password"
+              minlength="6"
+              required
+          /></label>
+          <label
+            >Nhập lại mật khẩu mới<input
+              type="password"
+              id="mkLai"
+              autocomplete="new-password"
+              required
+          /></label>
+          <button type="submit" class="btn btn-primary">Đổi mật khẩu</button>
+          <p id="mkThongBao" role="status"></p>
+        </form>
+      </div>
+    </main>
+
+    <footer class="footer glass">
+      <div class="container footer-inner">
+        <div class="logo">
+          <span class="logo-icon"><i class="fa-solid fa-bolt"></i></span>
+          <span>VIBE<span class="gradient-text">.TECH</span></span>
+        </div>
+        <div class="footer-meta">
+          <span>© 2026 VIBE.TECH</span>
+        </div>
+      </div>
+    </footer>
+
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="../js/du-lieu-san-pham.js"></script>
+    <script src="../js/chung.js"></script>
+    <script src="../js/trang-ca-nhan.js"></script>
+  </body>
+</html>

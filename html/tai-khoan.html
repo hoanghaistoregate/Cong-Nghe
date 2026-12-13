@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="vi" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tài Khoản — VIBE.TECH</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+
+    <link rel="stylesheet" href="../css/chung.css" />
+    <link rel="stylesheet" href="../css/tai-khoan.css" />
+  </head>
+  <body>
+    <div class="neon-orb orb-1"></div>
+    <div class="neon-orb orb-2"></div>
+
+    <header class="header glass">
+      <div class="container header-inner">
+        <a href="../index.html" class="logo">
+          <span class="logo-icon"><i class="fa-solid fa-bolt"></i></span>
+          <span>VIBE<span class="gradient-text">.TECH</span></span>
+        </a>
+
+        <nav class="nav-links">
+          <a href="../index.html">Trang chủ</a>
+          <a href="san-pham.html">Danh mục</a>
+          <a href="bo-suu-tap.html">Bộ sưu tập</a>
+          <a href="so-sanh.html">So sánh</a>
+          <a href="gioi-thieu.html">Giới thiệu</a>
+          <a href="lien-he.html">Liên hệ</a>
+        </nav>
+
+        <div class="header-actions">
+          <button
+            id="themeToggle"
+            class="icon-btn"
+            title="Chuyển chế độ Sáng / Tối"
+          >
+            <i class="fa-solid fa-sun"></i>
+          </button>
+          <a href="so-sanh.html" class="icon-btn" title="Danh sách so sánh">
+            <i class="fa-solid fa-scale-balanced"></i>
+            <span class="badge-count" id="compareCount">0</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="container account-page">
+      <section class="account-box glass">
+        <aside class="account-banner">
+          <i class="fa-solid fa-bolt"></i>
+          <h2>Chào mừng đến VIBE.TECH</h2>
+          <p>Khám phá 200 món gear công nghệ cho góc setup của bạn.</p>
+          <ul>
+            <li><i class="fa-solid fa-check"></i> Tra cứu thông số rõ ràng</li>
+            <li><i class="fa-solid fa-check"></i> So sánh sản phẩm nhanh</li>
+            <li><i class="fa-solid fa-check"></i> Giao diện sáng và tối</li>
+          </ul>
+        </aside>
+        <div class="account-main">
+          <div id="khuForm">
+            <div class="account-tabs">
+              <button type="button" id="tabDangNhap" class="active">
+                Đăng nhập
+              </button>
+              <button type="button" id="tabDangKy">Đăng ký</button>
+            </div>
+            <form id="formTaiKhoan" novalidate>
+              <div class="truong chi-dang-ky hidden">
+                <label for="tkTen">Họ tên</label>
+                <div class="o-nhap">
+                  <i class="fa-solid fa-user"></i
+                  ><input id="tkTen" type="text" autocomplete="name" />
+                </div>
+                <small class="loi" id="loi-tkTen"></small>
+              </div>
+              <div class="truong">
+                <label for="tkEmail">Email</label>
+                <div class="o-nhap">
+                  <i class="fa-solid fa-envelope"></i
+                  ><input id="tkEmail" type="email" autocomplete="email" />
+                </div>
+                <small class="loi" id="loi-tkEmail"></small>
+              </div>
+              <div class="truong">
+                <label for="tkMatKhau">Mật khẩu</label>
+                <div class="o-nhap">
+                  <i class="fa-solid fa-lock"></i
+                  ><input
+                    id="tkMatKhau"
+                    type="password"
+                    autocomplete="current-password"
+                  /><button
+                    type="button"
+                    class="nut-mat"
+                    aria-label="Hiện hoặc ẩn mật khẩu"
+                  >
+                    <i class="fa-solid fa-eye"></i>
+                  </button>
+                </div>
+                <small class="loi" id="loi-tkMatKhau"></small>
+              </div>
+              <div class="do-manh chi-dang-ky hidden">
+                <div><span id="thanhManh"></span></div>
+                <small id="chuManh"></small>
+              </div>
+              <div class="truong chi-dang-ky hidden">
+                <label for="tkNhapLai">Nhập lại mật khẩu</label>
+                <div class="o-nhap">
+                  <i class="fa-solid fa-shield-halved"></i
+                  ><input
+                    id="tkNhapLai"
+                    type="password"
+                    autocomplete="new-password"
+                  /><button
+                    type="button"
+                    class="nut-mat"
+                    aria-label="Hiện hoặc ẩn mật khẩu"
+                  >
+                    <i class="fa-solid fa-eye"></i>
+                  </button>
+                </div>
+                <small class="loi" id="loi-tkNhapLai"></small>
+              </div>
+              <p id="tkThongBao" role="status"></p>
+              <button type="submit" class="btn btn-primary" id="tkNut">
+                Đăng nhập
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer glass">
+      <div class="container footer-inner">
+        <div class="logo">
+          <span class="logo-icon"><i class="fa-solid fa-bolt"></i></span>
+          <span>VIBE<span class="gradient-text">.TECH</span></span>
+        </div>
+        <div class="footer-meta">
+          <span>© 2026 VIBE.TECH</span>
+        </div>
+      </div>
+    </footer>
+
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="../js/du-lieu-san-pham.js"></script>
+    <script src="../js/chung.js"></script>
+    <script src="../js/tai-khoan.js"></script>
+  </body>
+</html>

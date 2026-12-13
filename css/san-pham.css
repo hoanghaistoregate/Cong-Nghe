@@ -1,0 +1,46 @@
+.page-main {
+  padding: 32px 0 64px;
+}
+
+.page-banner {
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  margin-bottom: 28px;
+  box-shadow: var(--shadow-card);
+}
+
+.page-banner h1 {
+  font-size: clamp(1.8rem, 3.6vw, 2.7rem);
+  margin-bottom: 10px;
+}
+
+.page-banner p {
+  color: var(--text-muted);
+  max-width: 660px;
+}
+
+.tag-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.tag-chip {
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-glass);
+  background: var(--bg-elevated);
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.tag-chip.active,
+.tag-chip:hover {
+  border-color: var(--neon-pink);
+  color: var(--text-main);
+  background: rgba(236, 72, 153, 0.16);
+}

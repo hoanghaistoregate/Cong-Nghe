@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="vi" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VIBE.TECH — Khám Phá 200 Sản Phẩm Công Nghệ Gen Z</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+
+    <link rel="stylesheet" href="css/chung.css" />
+    <link rel="stylesheet" href="css/trang-chu.css" />
+  </head>
+  <body>
+    <div class="neon-orb orb-1"></div>
+    <div class="neon-orb orb-2"></div>
+
+    <header class="header glass">
+      <div class="container header-inner">
+        <a href="index.html" class="logo">
+          <span class="logo-icon"><i class="fa-solid fa-bolt"></i></span>
+          <span>VIBE<span class="gradient-text">.TECH</span></span>
+        </a>
+
+        <nav class="nav-links">
+          <a href="index.html" class="active">Trang chủ</a>
+          <a href="html/san-pham.html">Danh mục</a>
+          <a href="html/bo-suu-tap.html">Bộ sưu tập</a>
+          <a href="html/so-sanh.html">So sánh</a>
+          <a href="html/gioi-thieu.html">Giới thiệu</a>
+          <a href="html/lien-he.html">Liên hệ</a>
+        </nav>
+
+        <div class="search-box">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Tìm tai nghe, bàn phím, đèn RGB, smartwatch..."
+            autocomplete="off"
+          />
+          <button
+            id="clearSearchBtn"
+            class="clear-btn hidden"
+            title="Xóa tìm kiếm"
+          >
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <div class="header-actions">
+          <button
+            id="themeToggle"
+            class="icon-btn"
+            title="Chuyển chế độ Sáng / Tối"
+          >
+            <i class="fa-solid fa-sun"></i>
+          </button>
+          <a
+            href="html/so-sanh.html"
+            class="icon-btn"
+            title="Danh sách so sánh sản phẩm"
+          >
+            <i class="fa-solid fa-scale-balanced"></i>
+            <span class="badge-count" id="compareCount">0</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero container">
+        <div class="hero-content">
+          <div class="pill-tag">
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+            <span>SHOWCASE 2026 • 200+ GEAR CÔNG NGHỆ NỔI BẬT</span>
+          </div>
+          <h1>
+            Khám phá <span class="gradient-text">hệ sinh thái gear</span> đậm
+            chất Gen Z
+          </h1>
+          <p>
+            Nơi tổng hợp và giới thiệu chi tiết 200 sản phẩm công nghệ, phụ kiện
+            setup bàn làm việc, thiết bị âm thanh và đồ chơi công nghệ hiện đại
+            với thông số rõ ràng, dễ tra cứu.
+          </p>
+          <div class="hero-cta">
+            <a href="#danh-sach-san-pham" class="btn btn-primary">
+              <span>Khám phá 200 sản phẩm</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </a>
+            <a href="html/bo-suu-tap.html" class="btn btn-ghost">
+              <i class="fa-solid fa-layer-group"></i>
+              <span>Xem bộ sưu tập</span>
+            </a>
+          </div>
+          <div class="hero-stats">
+            <div><strong>200</strong><span>Sản phẩm</span></div>
+            <div><strong>8</strong><span>Danh mục</span></div>
+            <div><strong>8</strong><span>Thương hiệu</span></div>
+          </div>
+          <a href="html/bo-suu-tap.html" class="hero-banner">
+            <div>
+              <strong>Nâng cấp góc setup của bạn</strong
+              ><span>Tai nghe, bàn phím, đèn RGB và nhiều món khác</span>
+            </div>
+            <i class="fa-solid fa-headphones"></i>
+          </a>
+        </div>
+
+        <div class="hero-showcase glass" id="heroSpotlight"></div>
+      </section>
+
+      <section class="highlights container">
+        <div class="highlight-card glass">
+          <i class="fa-solid fa-sliders"></i>
+          <div>
+            <h3>Thông số minh bạch</h3>
+            <p>
+              Cập nhật đầy đủ cấu hình, dung lượng pin, chuẩn kết nối và phiên
+              bản màu sắc.
+            </p>
+          </div>
+        </div>
+        <div class="highlight-card glass">
+          <i class="fa-solid fa-wand-magic-sparkles"></i>
+          <div>
+            <h3>Phân loại trực quan</h3>
+            <p>
+              Dễ dàng duyệt 200 thiết bị theo danh mục, thương hiệu, phân khúc
+              giá và độ hot.
+            </p>
+          </div>
+        </div>
+        <div class="highlight-card glass">
+          <i class="fa-solid fa-scale-balanced"></i>
+          <div>
+            <h3>Đối chiếu nhanh gọn</h3>
+            <p>
+              Ghim sản phẩm vào danh sách so sánh để đối chiếu đặc điểm trước
+              khi chọn mua.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="danh-sach-san-pham" class="catalog container">
+        <div class="section-head">
+          <div>
+            <h2>Danh Mục <span class="gradient-text">200 Sản Phẩm</span></h2>
+            <p id="resultSummary">Đang tổng hợp sản phẩm...</p>
+          </div>
+
+          <div class="filter-controls">
+            <select
+              id="brandFilter"
+              class="select-control"
+              aria-label="Lọc theo thương hiệu"
+            >
+              <option value="all">Tất cả thương hiệu</option>
+            </select>
+            <select
+              id="priceFilter"
+              class="select-control"
+              aria-label="Lọc theo phân khúc giá tham khảo"
+            >
+              <option value="all">Mọi mức giá tham khảo</option>
+              <option value="under-500">Dưới 500.000đ</option>
+              <option value="500-1500">500.000đ – 1.500.000đ</option>
+              <option value="1500-3000">1.500.000đ – 3.000.000đ</option>
+              <option value="over-3000">Trên 3.000.000đ</option>
+            </select>
+            <select
+              id="sortSelect"
+              class="select-control"
+              aria-label="Sắp xếp sản phẩm"
+            >
+              <option value="featured">Nổi bật</option>
+              <option value="rating-desc">Đánh giá cao nhất</option>
+              <option value="popular-desc">Được quan tâm nhiều</option>
+              <option value="price-asc">Giá tham khảo: Thấp → Cao</option>
+              <option value="price-desc">Giá tham khảo: Cao → Thấp</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="category-tabs" id="categoryTabs"></div>
+
+        <div class="product-grid" id="productGrid"></div>
+
+        <div class="pagination" id="pagination"></div>
+      </section>
+    </main>
+
+    <footer class="footer glass">
+      <div class="container footer-inner">
+        <div>
+          <div class="logo">
+            <span class="logo-icon"><i class="fa-solid fa-bolt"></i></span>
+            <span>VIBE<span class="gradient-text">.TECH</span></span>
+          </div>
+          <p>
+            Trang giới thiệu sản phẩm công nghệ &amp; setup phong cách Gen Z.
+          </p>
+        </div>
+        <div class="footer-meta">
+          <span>© 2026 VIBE.TECH</span>
+        </div>
+      </div>
+    </footer>
+
+    <div class="modal-backdrop hidden" id="detailModalBackdrop">
+      <div class="modal glass" id="detailModal">
+        <button class="icon-btn modal-close" id="closeDetailModal" title="Đóng">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+        <div id="detailModalBody"></div>
+      </div>
+    </div>
+
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="js/du-lieu-san-pham.js"></script>
+    <script src="js/chung.js"></script>
+    <script src="js/trang-chu.js"></script>
+  </body>
+</html>

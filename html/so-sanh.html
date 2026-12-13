@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="vi" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>So Sánh Sản Phẩm — VIBE.TECH</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+
+    <link rel="stylesheet" href="../css/chung.css" />
+    <link rel="stylesheet" href="../css/trang-chu.css" />
+    <link rel="stylesheet" href="../css/so-sanh.css" />
+  </head>
+  <body>
+    <div class="neon-orb orb-1"></div>
+    <div class="neon-orb orb-2"></div>
+
+    <header class="header glass">
+      <div class="container header-inner">
+        <a href="../index.html" class="logo">
+          <span class="logo-icon"><i class="fa-solid fa-bolt"></i></span>
+          <span>VIBE<span class="gradient-text">.TECH</span></span>
+        </a>
+
+        <nav class="nav-links">
+          <a href="../index.html">Trang chủ</a>
+          <a href="san-pham.html">Danh mục</a>
+          <a href="bo-suu-tap.html">Bộ sưu tập</a>
+          <a href="so-sanh.html" class="active">So sánh</a>
+          <a href="gioi-thieu.html">Giới thiệu</a>
+          <a href="lien-he.html">Liên hệ</a>
+        </nav>
+
+        <div class="header-actions">
+          <button
+            id="themeToggle"
+            class="icon-btn"
+            title="Chuyển chế độ Sáng / Tối"
+          >
+            <i class="fa-solid fa-sun"></i>
+          </button>
+          <a href="so-sanh.html" class="icon-btn" title="Danh sách so sánh">
+            <i class="fa-solid fa-scale-balanced"></i>
+            <span class="badge-count" id="compareCount">0</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="container compare-page">
+      <div class="compare-top">
+        <div>
+          <h1>So Sánh <span class="gradient-text">Sản Phẩm</span></h1>
+          <p style="color: var(--text-muted)">
+            Đối chiếu thông số, thương hiệu và mức giá tham khảo tối đa 4 thiết
+            bị.
+          </p>
+        </div>
+        <div class="compare-add-box">
+          <select id="quickAddCompare" class="select-control">
+            <option value="">-- Thêm nhanh sản phẩm để so sánh --</option>
+          </select>
+          <button class="btn btn-ghost btn-sm" id="clearCompareBtn">
+            Xóa tất cả
+          </button>
+        </div>
+      </div>
+
+      <div class="compare-table-wrap glass" id="compareTableWrap"></div>
+    </main>
+
+    <footer class="footer glass">
+      <div class="container footer-inner">
+        <div class="logo">
+          <span class="logo-icon"><i class="fa-solid fa-bolt"></i></span>
+          <span>VIBE<span class="gradient-text">.TECH</span></span>
+        </div>
+        <div class="footer-meta">
+          <span>© 2026 VIBE.TECH</span>
+        </div>
+      </div>
+    </footer>
+
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="../js/du-lieu-san-pham.js"></script>
+    <script src="../js/chung.js"></script>
+    <script src="../js/so-sanh.js"></script>
+  </body>
+</html>

@@ -1,0 +1,56 @@
+.about-page {
+  padding: 36px 0 64px;
+}
+
+.about-hero {
+  border-radius: var(--radius-lg);
+  padding: 36px;
+  margin-bottom: 28px;
+  box-shadow: var(--shadow-card);
+}
+
+.about-hero h1 {
+  font-size: clamp(1.9rem, 4vw, 2.9rem);
+  margin-bottom: 12px;
+}
+
+.about-hero p {
+  color: var(--text-muted);
+  max-width: 720px;
+  font-size: 1rem;
+}
+
+.pillar-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.pillar-card {
+  border-radius: var(--radius-md);
+  padding: 24px;
+  box-shadow: var(--shadow-card);
+}
+
+.pillar-card i {
+  font-size: 1.6rem;
+  color: var(--neon-cyan);
+  margin-bottom: 12px;
+  display: block;
+}
+
+.pillar-card h2 {
+  font-size: 1.15rem;
+  margin-bottom: 8px;
+}
+
+.pillar-card p {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+@media (max-width: 860px) {
+  .pillar-grid {
+    grid-template-columns: 1fr;
+  }
+}

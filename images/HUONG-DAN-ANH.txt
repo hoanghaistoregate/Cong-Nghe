@@ -1,0 +1,15 @@
+Bỏ ảnh .jpg vào thư mục này.
+
+8 ảnh dùng chung theo danh mục:
+smartwatch.jpg
+tai-nghe.jpg
+ban-phim-chuot.jpg
+den-rgb.jpg
+sac-du-phong.jpg
+gadget.jpg
+loa.jpg
+camera.jpg
+
+Ảnh riêng từng sản phẩm (được ưu tiên): 1.jpg, 2.jpg ... 200.jpg
+
+Nhận đuôi: .jpg, .webp, .png, .jpeg (viết thường).
