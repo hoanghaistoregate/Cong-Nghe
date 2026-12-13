@@ -1,4 +1,5 @@
 const SO_SP_MOI_TRANG = 24;
+const THOI_GIAN_DOI = 2000; // ô gợi ý đổi sản phẩm sau mỗi 1 giây
 
 const boLocTrangChu = {
   tuKhoa: "",
@@ -6,18 +7,29 @@ const boLocTrangChu = {
   thuongHieu: "all",
   khoangGia: "all",
   sapXep: "featured",
-  trang: 1
+  trang: 1,
 };
 
+const LOC_GIA = {
+  "under-500": (gia) => gia < 500000,
+  "500-1500": (gia) => gia >= 500000 && gia <= 1500000,
+  "1500-3000": (gia) => gia > 1500000 && gia <= 3000000,
+  "over-3000": (gia) => gia > 3000000,
+};
+
+const SAP_XEP = {
+  featured: (a, b) => a.id - b.id,
+  "rating-desc": (a, b) => b.danhGia - a.danhGia,
+  "popular-desc": (a, b) => b.luotQuanTam - a.luotQuanTam,
+  "price-asc": (a, b) => a.giaThamKhao - b.giaThamKhao,
+  "price-desc": (a, b) => b.giaThamKhao - a.giaThamKhao,
+};
+
+/* ===== Bộ lọc ===== */
 function napBoLocThuongHieu() {
   const select = document.getElementById("brandFilter");
   if (!select) return;
-  THUONG_HIEU_SAN_PHAM.forEach((brand) => {
-    const opt = document.createElement("option");
-    opt.value = brand;
-    opt.textContent = brand;
-    select.appendChild(opt);
-  });
+  THUONG_HIEU_SAN_PHAM.forEach((brand) => select.add(new Option(brand, brand)));
 }
 
 function veTabsDanhMuc() {
@@ -35,75 +47,80 @@ function veTabsDanhMuc() {
 
   wrap.querySelectorAll(".cat-tab").forEach((btn) => {
     btn.addEventListener("click", () => {
-      boLocTrangChu.danhMuc = btn.dataset.cat;
-      boLocTrangChu.trang = 1;
+      capNhatBoLoc("danhMuc", btn.dataset.cat);
       veTabsDanhMuc();
-      renderTrangChu();
     });
   });
 }
 
-function veSpotlightNoiBat() {
-  const box = document.getElementById("heroSpotlight");
-  const sp = KHO_SAN_PHAM[0];
-  if (!box || !sp) return;
-
-  box.innerHTML = `
-    <div class="product-top" style="margin-bottom:12px;">
-      <span class="tag-badge">GỢI Ý TIÊU BIỂU</span>
-      <span class="product-spec">★ ${sp.danhGia}</span>
-    </div>
-    <div class="product-visual" style="height:200px;margin-bottom:14px;" onclick="moModalChiTiet(${sp.id})">
-      ${anhSanPham(sp)}
-    </div>
-    <div class="product-brand">${sp.thuongHieu} • ${sp.danhMuc}</div>
-    <h3 style="margin:4px 0 6px;">${sp.ten}</h3>
-    <p class="product-spec" style="margin-bottom:12px;">${sp.thongSoNgan}</p>
-    <div class="price-ref" style="margin-bottom:14px;">Giá tham khảo: ${dinhDangVND(sp.giaThamKhao)}</div>
-    <button class="btn btn-primary btn-block" onclick="moModalChiTiet(${sp.id})">
-      Xem thông số chi tiết
-    </button>
-  `;
+function capNhatBoLoc(khoa, giaTri) {
+  boLocTrangChu[khoa] = giaTri;
+  boLocTrangChu.trang = 1;
+  renderTrangChu();
 }
 
-function layDanhSachDaLoc() {
-  const q = boLocTrangChu.tuKhoa.trim().toLowerCase();
+/* ===== Ô gợi ý tự đổi sản phẩm ===== */
+function veSpotlightNoiBat() {
+  const box = document.getElementById("heroSpotlight");
+  if (!box || KHO_SAN_PHAM.length === 0) return;
 
-  const ketQua = KHO_SAN_PHAM.filter((sp) => {
-    const hopDanhMuc =
-      boLocTrangChu.danhMuc === "Tất cả" || sp.danhMuc === boLocTrangChu.danhMuc;
-    const hopThuongHieu =
-      boLocTrangChu.thuongHieu === "all" || sp.thuongHieu === boLocTrangChu.thuongHieu;
-    const hopTuKhoa =
-      !q ||
-      sp.ten.toLowerCase().includes(q) ||
-      sp.danhMuc.toLowerCase().includes(q) ||
-      sp.thuongHieu.toLowerCase().includes(q);
+  let viTri = 0;
+  let dangRe = false; // rê chuột vào thì tạm dừng để kịp bấm
 
-    let hopGia = true;
-    if (boLocTrangChu.khoangGia === "under-500") hopGia = sp.giaThamKhao < 500000;
-    else if (boLocTrangChu.khoangGia === "500-1500")
-      hopGia = sp.giaThamKhao >= 500000 && sp.giaThamKhao <= 1500000;
-    else if (boLocTrangChu.khoangGia === "1500-3000")
-      hopGia = sp.giaThamKhao > 1500000 && sp.giaThamKhao <= 3000000;
-    else if (boLocTrangChu.khoangGia === "over-3000") hopGia = sp.giaThamKhao > 3000000;
+  function ve() {
+    const sp = KHO_SAN_PHAM[viTri];
 
-    return hopDanhMuc && hopThuongHieu && hopTuKhoa && hopGia;
-  });
+    box.innerHTML = `
+      <div class="product-top" style="margin-bottom:12px;">
+        <span class="tag-badge">GỢI Ý TIÊU BIỂU</span>
+        <span class="product-spec">★ ${sp.danhGia}</span>
+      </div>
+      <div class="product-visual" style="height:200px;margin-bottom:14px;" onclick="moModalChiTiet(${sp.id})">
+        ${anhSanPham(sp)}
+      </div>
+      <div class="product-brand">${sp.thuongHieu} • ${sp.danhMuc}</div>
+      <h3 style="margin:4px 0 6px;">${sp.ten}</h3>
+      <p class="product-spec" style="margin-bottom:12px;">${sp.thongSoNgan}</p>
+      <div class="price-ref" style="margin-bottom:14px;">Giá tham khảo: ${dinhDangVND(sp.giaThamKhao)}</div>
+      <button class="btn btn-primary btn-block" onclick="moModalChiTiet(${sp.id})">
+        Xem thông số chi tiết
+      </button>
+    `;
 
-  if (boLocTrangChu.sapXep === "rating-desc") {
-    ketQua.sort((a, b) => b.danhGia - a.danhGia);
-  } else if (boLocTrangChu.sapXep === "popular-desc") {
-    ketQua.sort((a, b) => b.luotQuanTam - a.luotQuanTam);
-  } else if (boLocTrangChu.sapXep === "price-asc") {
-    ketQua.sort((a, b) => a.giaThamKhao - b.giaThamKhao);
-  } else if (boLocTrangChu.sapXep === "price-desc") {
-    ketQua.sort((a, b) => b.giaThamKhao - a.giaThamKhao);
-  } else {
-    ketQua.sort((a, b) => a.id - b.id);
+    box
+      .querySelector(".product-visual")
+      .animate([{ opacity: 0.2 }, { opacity: 1 }], {
+        duration: 300,
+        easing: "ease-out",
+      });
   }
 
-  return ketQua;
+  box.onmouseenter = () => (dangRe = true);
+  box.onmouseleave = () => (dangRe = false);
+
+  ve();
+  setInterval(() => {
+    if (dangRe) return;
+    viTri = (viTri + 1) % KHO_SAN_PHAM.length;
+    ve();
+  }, THOI_GIAN_DOI);
+}
+
+/* ===== Danh sách sản phẩm ===== */
+function layDanhSachDaLoc() {
+  const { tuKhoa, danhMuc, thuongHieu, khoangGia, sapXep } = boLocTrangChu;
+  const q = tuKhoa.trim().toLowerCase();
+
+  return KHO_SAN_PHAM.filter(
+    (sp) =>
+      (danhMuc === "Tất cả" || sp.danhMuc === danhMuc) &&
+      (thuongHieu === "all" || sp.thuongHieu === thuongHieu) &&
+      (!q ||
+        [sp.ten, sp.danhMuc, sp.thuongHieu].some((chu) =>
+          chu.toLowerCase().includes(q),
+        )) &&
+      (!LOC_GIA[khoangGia] || LOC_GIA[khoangGia](sp.giaThamKhao)),
+  ).sort(SAP_XEP[sapXep] || SAP_XEP.featured);
 }
 
 function vePhanTrang(tongTrang) {
@@ -119,16 +136,47 @@ function vePhanTrang(tongTrang) {
     btn.addEventListener("click", () => {
       boLocTrangChu.trang = trang;
       renderTrangChu();
-      document.getElementById("danh-sach-san-pham")?.scrollIntoView({ behavior: "smooth" });
+      document
+        .getElementById("danh-sach-san-pham")
+        ?.scrollIntoView({ behavior: "smooth" });
     });
     wrap.appendChild(btn);
   }
 }
 
+function theSanPham(sp) {
+  const dangSoSanh = danhSachSoSanh.includes(sp.id);
+  return `
+    <article class="product-card glass">
+      <div class="product-top">
+        <span class="tag-badge">${sp.nhan}</span>
+        <span class="product-spec">★ ${sp.danhGia}</span>
+      </div>
+      <div class="product-visual" onclick="moModalChiTiet(${sp.id})">
+        ${anhSanPham(sp)}
+      </div>
+      <div>
+        <div class="product-brand">${sp.thuongHieu} • ${sp.danhMuc}</div>
+        <div class="product-title" onclick="moModalChiTiet(${sp.id})">${sp.ten}</div>
+        <div class="product-spec">${sp.thongSoNgan}</div>
+      </div>
+      <div class="price-ref">${dinhDangVND(sp.giaThamKhao)}</div>
+      <div class="card-actions">
+        <button class="btn btn-primary btn-sm" onclick="moModalChiTiet(${sp.id})">
+          Chi tiết
+        </button>
+        <button class="btn btn-ghost btn-sm ${dangSoSanh ? "active" : ""}" onclick="batTatSoSanh(${sp.id})" title="So sánh">
+          <i class="fa-solid fa-scale-balanced"></i>
+        </button>
+      </div>
+    </article>
+  `;
+}
+
 function renderTrangChu() {
   const danhSach = layDanhSachDaLoc();
   const tongTrang = Math.max(1, Math.ceil(danhSach.length / SO_SP_MOI_TRANG));
-  if (boLocTrangChu.trang > tongTrang) boLocTrangChu.trang = tongTrang;
+  boLocTrangChu.trang = Math.min(boLocTrangChu.trang, tongTrang);
 
   const batDau = (boLocTrangChu.trang - 1) * SO_SP_MOI_TRANG;
   const ketThuc = batDau + SO_SP_MOI_TRANG;
@@ -145,46 +193,14 @@ function renderTrangChu() {
   const grid = document.getElementById("productGrid");
   if (!grid) return;
 
-  if (items.length === 0) {
-    grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">Thử đổi danh mục, thương hiệu hoặc từ khóa tìm kiếm khác nhé.</div>`;
-    vePhanTrang(0);
-    return;
-  }
+  grid.innerHTML = items.length
+    ? items.map(theSanPham).join("")
+    : `<div class="empty-state" style="grid-column:1/-1;">Thử đổi danh mục, thương hiệu hoặc từ khóa tìm kiếm khác nhé.</div>`;
 
-  grid.innerHTML = items
-    .map((sp) => {
-      const dangSoSanh = danhSachSoSanh.includes(sp.id);
-      return `
-        <article class="product-card glass">
-          <div class="product-top">
-            <span class="tag-badge">${sp.nhan}</span>
-            <span class="product-spec">★ ${sp.danhGia}</span>
-          </div>
-          <div class="product-visual" onclick="moModalChiTiet(${sp.id})">
-            ${anhSanPham(sp)}
-          </div>
-          <div>
-            <div class="product-brand">${sp.thuongHieu} • ${sp.danhMuc}</div>
-            <div class="product-title" onclick="moModalChiTiet(${sp.id})">${sp.ten}</div>
-            <div class="product-spec">${sp.thongSoNgan}</div>
-          </div>
-          <div class="price-ref">${dinhDangVND(sp.giaThamKhao)}</div>
-          <div class="card-actions">
-            <button class="btn btn-primary btn-sm" onclick="moModalChiTiet(${sp.id})">
-              Chi tiết
-            </button>
-            <button class="btn btn-ghost btn-sm ${dangSoSanh ? "active" : ""}" onclick="batTatSoSanh(${sp.id})" title="So sánh">
-              <i class="fa-solid fa-scale-balanced"></i>
-            </button>
-          </div>
-        </article>
-      `;
-    })
-    .join("");
-
-  vePhanTrang(tongTrang);
+  vePhanTrang(items.length ? tongTrang : 0);
 }
 
+/* ===== Sự kiện ===== */
 function ganSuKienTrangChu() {
   const input = document.getElementById("searchInput");
   const clearBtn = document.getElementById("clearSearchBtn");
@@ -192,37 +208,25 @@ function ganSuKienTrangChu() {
   input?.addEventListener(
     "input",
     debounce((e) => {
-      boLocTrangChu.tuKhoa = e.target.value;
       clearBtn?.classList.toggle("hidden", !e.target.value);
-      boLocTrangChu.trang = 1;
-      renderTrangChu();
-    }, 180)
+      capNhatBoLoc("tuKhoa", e.target.value);
+    }, 180),
   );
 
   clearBtn?.addEventListener("click", () => {
     if (input) input.value = "";
-    boLocTrangChu.tuKhoa = "";
     clearBtn.classList.add("hidden");
-    boLocTrangChu.trang = 1;
-    renderTrangChu();
+    capNhatBoLoc("tuKhoa", "");
   });
 
-  document.getElementById("brandFilter")?.addEventListener("change", (e) => {
-    boLocTrangChu.thuongHieu = e.target.value;
-    boLocTrangChu.trang = 1;
-    renderTrangChu();
-  });
-
-  document.getElementById("priceFilter")?.addEventListener("change", (e) => {
-    boLocTrangChu.khoangGia = e.target.value;
-    boLocTrangChu.trang = 1;
-    renderTrangChu();
-  });
-
-  document.getElementById("sortSelect")?.addEventListener("change", (e) => {
-    boLocTrangChu.sapXep = e.target.value;
-    boLocTrangChu.trang = 1;
-    renderTrangChu();
+  [
+    ["brandFilter", "thuongHieu"],
+    ["priceFilter", "khoangGia"],
+    ["sortSelect", "sapXep"],
+  ].forEach(([id, khoa]) => {
+    document
+      .getElementById(id)
+      ?.addEventListener("change", (e) => capNhatBoLoc(khoa, e.target.value));
   });
 }
 
